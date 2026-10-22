@@ -40,7 +40,7 @@ switch ($_GET["op"]) {
                 $producto->insert_product($_POST["prod_nom"]);
             }
         }else{
-            $producto->update_product($_POST["prod_id"],$_POST["prod_nom"]);
+            $producto->update_producto($_POST["prod_id"],$_POST["prod_nom"]);
         }
         break;
 

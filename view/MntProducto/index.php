@@ -698,7 +698,7 @@
         <div class="br-section-wrapper">
           <h6 class="tx-gray-800 tx-uppercase tx-bold tx-14 mg-b-10">Mantenimiento de Productos</h6>
           <!-- <p class="mg-b-25 mg-lg-b-50">Searching, ordering and paging goodness will be immediately added to the table, as shown in this example.</p> -->
-          <button id="btnNuevo" class="btn btn-oblong btn-primary btn-block mg-b-10">Nuevo Registro</button>
+          <button id="btnnuevo" class="btn btn-oblong btn-primary btn-block mg-b-10">Nuevo Registro</button>
           <!-- <button class="btn btn-pink btn-oblong active btn-block mg-b-10">Nuevo Registro</button> -->
           
           <div class="table-wrapper">
@@ -749,7 +749,7 @@
 
     <script src="../../public/lib/datatables/jquery.dataTables.js"></script>
     <script src="../../public/lib/datatables-responsive/dataTables.responsive.js"></script>
-
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@10"></script>
     <script src="../../public/js/bracket.js"></script>
     <script src="mntproducto.js"></script>
     
