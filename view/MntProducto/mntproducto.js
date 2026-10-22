@@ -1,6 +1,6 @@
-function init(){
+// function init(){
 
-}
+// }
 
 $(document).ready(function(){
 
@@ -35,12 +35,12 @@ $(document).ready(function(){
 
         "language": {
             "sProcessing": "Procesando...",
-            "sLengthMenu": "Mostrar MENU registros",
+            "sLengthMenu": "Mostrar _MENU_ registros",
             "sZeroRecords": "No se encontraron resultados",
             "sEmptyTable": "Ningún dato disponible en esta tabla",
-            "sInfo": "Mostrando un total de TOTAL registros",
+            "sInfo": "Mostrando un total de _TOTAL_ registros",
             "sInfoEmpty": "Mostrando un total de 0 registros",
-            "sInfoFiltered": "(Filtrado de un total de MAX registros)",
+            "sInfoFiltered": "(Filtrado de un total de _MAX_ registros)",
             "sInfoPostFix": "",
             "sSearch": "Buscar:",
             "sUrl": "",
@@ -62,4 +62,18 @@ $(document).ready(function(){
 
 });
 
-init();
+
+$(document).on("click", "#btnNuevo", function(){
+    //alert("EVENTO DETECTADO EN EL BOTON");
+    $("#modalmantenimiento").modal("show");
+})
+
+function eliminar(prod_id){
+    // alert("FUNCION ELIMINAR ID: "+prod_id)
+    $.post("../../controller/producto.php?op=eliminar", {prod_id:prod_id}, function(data){
+
+    })
+
+}
+
+// init();
