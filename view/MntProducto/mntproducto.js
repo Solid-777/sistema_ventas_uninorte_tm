@@ -67,7 +67,6 @@ function guardaryeditar(e){
         contentType: false,
         processData: false,
         success: function(datos){
-
             $('#producto_form')[0].reset();
             $("#modalmantenimiento").modal('hide');
             $('#producto_data').DataTable().ajax.reload();
@@ -77,12 +76,36 @@ function guardaryeditar(e){
                 'El registro se guardó correctamente.',
                 'success'
             )
+        },
+        error: function(xhr){
+            console.error(xhr.responseText);
+            swal.fire(
+                'Error',
+                'No se pudo guardar el producto. Revisa la respuesta del servidor.',
+                'error'
+            );
         }
     });
 }
 
+
 function editar(prod_id){
-    console.log(prod_id);
+    $.ajax({
+        url: "../../controller/producto.php?op=mostrar",
+        type: "POST",
+        data: {prod_id: prod_id},
+        dataType: "json",
+        success: function(data){
+            $('#mdltitulo').html('Editar Registro');
+            $('#prod_id').val(data.prod_id);
+            $('#prod_nom').val(data.prod_nom);
+            $('#modalmantenimiento').modal('show');
+        },
+        error: function(xhr){
+            console.error(xhr.responseText);
+            swal.fire('Error', 'No se pudo cargar el producto para editar.', 'error');
+        }
+    });
 }
 
 function eliminar(prod_id){
@@ -97,7 +120,10 @@ function eliminar(prod_id){
     }).then((result) => {
         if (result.isConfirmed) {
 
-            $.post("../../controller/producto.php?op=eliminar",{prod_id:prod_id},function (data) {
+            $.post("../../controller/producto.php?op=eliminar",{
+                prod_id: prod_id,
+                csrf_token: $('#csrf_token').val()
+            },function (data) {
                  $('#producto_data').DataTable().ajax.reload();	
 
             swal.fire(
@@ -113,6 +139,8 @@ function eliminar(prod_id){
 }
 
 $(document).on("click","#btnnuevo", function(){
+    $('#prodd_id').val('');
+    $('#prod_nom').val('');
     $('#mdltitulo').html('Nuevo Registro');
     $('#modalmantenimiento').modal('show');
 });

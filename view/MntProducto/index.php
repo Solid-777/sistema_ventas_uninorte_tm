@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . "/../../config/auth.php";
+require_login("../../login.php");
+$csrfToken = csrf_token();
+?>
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -67,7 +72,10 @@
 
         <ul class="br-menu-sub nav flex-column">
             <li class="nav-item">
-                <a href="#" class="nav-link">Productos</a>
+                <a href="index.php" class="nav-link">Productos</a>
+            </li>
+            <li class="nav-item">
+                <a href="../MntUsuario/index.php" class="nav-link">Usuarios</a>
             </li>
         </ul>
 
@@ -257,7 +265,7 @@
           </div><!-- dropdown -->
           <div class="dropdown">
             <a href="" class="nav-link nav-link-profile" data-toggle="dropdown">
-              <span class="logged-name hidden-md-down">Katherine</span>
+              <span class="logged-name hidden-md-down"><?php echo htmlspecialchars($_SESSION["usu_nom"], ENT_QUOTES, "UTF-8"); ?></span>
               <img src="http://via.placeholder.com/64x64" class="wd-32 rounded-circle" alt="">
               <span class="square-10 bg-success"></span>
             </a>
@@ -268,7 +276,12 @@
                 <li><a href=""><i class="icon ion-ios-download"></i> Downloads</a></li>
                 <li><a href=""><i class="icon ion-ios-star"></i> Favorites</a></li>
                 <li><a href=""><i class="icon ion-ios-folder"></i> Collections</a></li>
-                <li><a href=""><i class="icon ion-power"></i> Sign Out</a></li>
+                <li>
+                  <form method="post" action="../../logout.php" class="pd-x-15 pd-y-5">
+                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8"); ?>">
+                    <button type="submit" class="btn btn-link tx-gray-700 pd-0"><i class="icon ion-power"></i> Cerrar sesión</button>
+                  </form>
+                </li>
               </ul>
             </div><!-- dropdown-menu -->
           </div><!-- dropdown -->
@@ -713,19 +726,7 @@
                 </tr>
               </thead>
 
-              <tbody>
-                <tr>
-                  <td>Gaseosa Coca Cola 2L</td>
-                  <td><button class="btn btn-primary">Editar</button></td>
-                  <td><button class="btn btn-danger">Eliminar</button></td>
-                </tr>
-
-                <tr>
-                  <td>Agua en Botella 1L</td>
-                  <td><button type="button" class="btn btn-outline-primary btn-icon"> <div class="fa fa-edit"></div> </button></td>
-                 <td><button type="button" class="btn btn-outline-danger btn-icon"> <div class="fa fa-trash"></div> </button></td>
-                </tr>
-              </tbody>
+              <tbody></tbody>
 
             </table>
 

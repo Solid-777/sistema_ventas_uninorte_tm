@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . "/../../config/auth.php";
+require_login("../../login.php");
+?>
 <div id="modalmantenimiento" class="modal fade" data-backdrop="static">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -6,6 +10,7 @@
                     <h4 class="modal-title" id="mdltitulo"></h4>
                 </div>
                 <div class="modal-body">
+                    <input type="hidden" id="csrf_token" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8"); ?>">
                     <input type="hidden" id="prod_id" name="prod_id">
 
                     <div class="form-group">

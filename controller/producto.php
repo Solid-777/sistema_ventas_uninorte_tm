@@ -1,7 +1,8 @@
 <?php
 
-require_once("../config/conexion.php");
-require_once("../model/Producto.php");
+require_once __DIR__ . "/../config/auth.php";
+require_login("../login.php", true);
+require_once __DIR__ . "/../model/Producto.php";
 
 $producto = new Producto();
 
@@ -34,10 +35,11 @@ switch ($_GET["op"]) {
     break;
 
     case "guardaryeditar":
+        require_csrf_token(true);
         $datos=$producto->get_producto_x_id($_POST["prod_id"]);
         if(empty($_POST["prod_id"])){
             if(is_array($datos)==true and count($datos)==0){
-                $producto->insert_product($_POST["prod_nom"]);
+                $producto->insert_producto($_POST["prod_nom"]);
             }
         }else{
             $producto->update_producto($_POST["prod_id"],$_POST["prod_nom"]);
@@ -52,9 +54,11 @@ switch ($_GET["op"]) {
                 $output["prod_nom"] = $row["prod_nom"];
             }
         }
+        echo json_encode($output);
         break;
 
     case "eliminar":
+            require_csrf_token(true);
         $producto->delete_producto($_POST["prod_id"]);
         break;
     }

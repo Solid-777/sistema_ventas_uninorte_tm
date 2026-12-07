@@ -3,6 +3,27 @@
 // La clase Producto hereda las funciones de la clase Conectar
 class Producto extends Conectar
 {
+    public function get_resumen_productos()
+    {
+        $conectar = parent::conexion();
+        parent::set_names();
+
+        $sql = "SELECT
+                    COUNT(*) AS registrados,
+                    COALESCE(SUM(CASE WHEN est = 1 THEN 1 ELSE 0 END), 0) AS activos,
+                    COALESCE(SUM(CASE WHEN est = 0 THEN 1 ELSE 0 END), 0) AS inactivos
+                FROM tm_producto";
+        $sql = $conectar->prepare($sql);
+        $sql->execute();
+        $resumen = $sql->fetch(PDO::FETCH_ASSOC);
+
+        return array(
+            "registrados" => (int) $resumen["registrados"],
+            "activos" => (int) $resumen["activos"],
+            "inactivos" => (int) $resumen["inactivos"]
+        );
+    }
+
     // Obtiene todos los productos de la base de datos
     public function get_producto()
     {
@@ -110,16 +131,13 @@ class Producto extends Conectar
         // Ejecuta la consulta
         $sql->execute();
 
-        // Obtiene el resultado de la operación
-        $resultado = $sql->fetchAll();
-
-        return $resultado;
+        return $sql->rowCount();
     }
 
     public function update_producto($prod_id, $prod_nom){
         $conectar=parent::conexion();
         parent::set_names();
-        $sql="UPDATE tb_producto
+        $sql="UPDATE tm_producto
             SET
                 prod_nom=?,
                 fech_modi=now()
@@ -129,7 +147,7 @@ class Producto extends Conectar
         $sql->bindValue(1,$prod_nom);
         $sql->bindValue(2, $prod_id);
         $sql->execute();
-        return $resultado=$sql->fetchAll();
+        return $sql->rowCount();
     }
 }
 
